@@ -1,11 +1,182 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Bienvenido</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Babel Dúo - Chat Grupal</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  
 </head>
-<body>
-    <h1>¡Bienvenido a la pagina de home!</h1>
-    <p>Has iniciado sesión correctamente desde la base de datos de phpMyAdmin.</p>
+
+<body class="h-screen flex flex-col bg-gray-100 font-sans">
+
+<header class="p-4 flex justify-between items-center shadow-md text-white" style="background-color: var(--bd-blue);">
+  <div class="flex items-center gap-4">
+    <div class="bg-white p-1 rounded-lg">
+      <img src="img/logo2.png" alt="Babel Dúo" class="h-10 w-auto object-contain">
+    </div>
+    <div>
+      <h1 class="text-xl font-extrabold tracking-tight">Babel Dúo</h1>
+      <p class="text-[11px] opacity-90 italic" id="headerLanguages"></p>
+    </div>
+  </div>
+
+  <div class="flex gap-3">
+    <button onclick="openLinkModal()" class="w-10 h-10 flex items-center justify-center rounded-full bg-white bg-opacity-10 hover:bg-opacity-25 transition-all">
+      <i class="fa-solid fa-link text-sm"></i>
+    </button>
+    <button onclick="openExitModal()" class="w-10 h-10 flex items-center justify-center rounded-full bg-white bg-opacity-10 hover:bg-red-500 transition-all">
+      <i class="fa-solid fa-right-from-bracket text-sm"></i>
+    </button>
+  </div>
+</header>
+
+<main id="messagesWrapper" class="flex-1 overflow-y-auto p-4 bg-gray-50">
+  <div id="messagesArea" class="space-y-6">
+    </div>
+</main>
+
+<footer class="bg-white p-4 border-t flex gap-3 items-center shadow-inner">
+    <button id="audioBtn" class="w-11 h-11 rounded-full flex items-center justify-center shadow-lg transition transform active:scale-90 text-white" style="background-color: var(--bd-blue);">
+        <i class="fa-solid fa-microphone text-lg"></i>
+    </button>
+  
+    <input id="msgInput" class="flex-1 border border-gray-300 rounded-full px-5 py-2.5 focus:outline-none focus:ring-2 bg-gray-50" placeholder="Escribe un mensaje...">
+
+    <button id="sendBtn" class="w-11 h-11 rounded-full flex items-center justify-center transition shadow-lg transform active:scale-90 text-white" style="background-color: var(--bd-orange);">
+        <i class="fa-solid fa-paper-plane text-sm"></i>
+    </button>
+</footer>
+
+<div id="linkModal" class="fixed inset-0 hidden modal-bg items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-2xl w-full max-w-sm p-6 text-center shadow-2xl">
+    <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+      <i class="fa-solid fa-link text-2xl"></i>
+    </div>
+    <h3 class="text-xl font-bold mb-4" style="color: var(--bd-blue);">Invitar amigos</h3>
+    <input id="modalRoomCode" readonly class="w-full bg-gray-50 border-2 border-dashed border-blue-200 rounded-xl p-3 text-center mb-6 text-sm focus:outline-none">
+    <button id="copyBtnModal" class="w-full py-3 rounded-xl text-white font-bold transition" style="background-color: var(--bd-blue);">Copiar enlace</button>
+    <button onclick="closeLinkModal()" class="mt-4 text-gray-400 text-sm font-semibold">Cerrar</button>
+  </div>
+</div>
+
+<div id="exitChatModal" class="fixed inset-0 hidden modal-bg items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-2xl w-full max-w-sm p-8 text-center shadow-2xl">
+    <h2 class="text-xl font-bold mb-2">¿Finalizar sesión?</h2>
+    <p class="text-gray-500 mb-8 text-sm">Saldrás de la sala de traducción actual.</p>
+    <div class="flex flex-col gap-3">
+      <button onclick="exitChat()" class="w-full py-3 text-white font-bold rounded-xl" style="background-color: var(--bd-orange);">Sí, salir ahora</button>
+      <button onclick="closeExitModal()" class="w-full py-2 text-gray-400 font-medium hover:text-gray-600">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ========= CONFIGURACIÓN ========= */
+let selectedOrigin = { flag: "🇪🇸", name: "Español", code: "ES" };
+let selectedDest   = { flag: "🇺🇸", name: "English", code: "EN" };
+
+function updateHeaderLanguages() {
+  // Solo mostramos el idioma actual del usuario (Origen)
+  const headerElem = document.getElementById("headerLanguages");
+  if (headerElem) {
+    headerElem.innerHTML = `
+      <span class="opacity-70 text-[10px] uppercase tracking-widest mr-1 block">Tu idioma:</span>
+      <span class="flex items-center gap-1">
+        ${selectedOrigin.flag} ${selectedOrigin.name}
+      </span>
+    `;
+  }
+}
+
+/* ========= MODALES ========= */
+function openLinkModal() {
+  const modal = document.getElementById("linkModal");
+  document.getElementById("modalRoomCode").value = "https://babelduo.app/room/" + Math.random().toString(36).substring(7).toUpperCase();
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+function closeLinkModal() { document.getElementById("linkModal").classList.add("hidden"); }
+function openExitModal() { document.getElementById("exitChatModal").classList.remove("hidden"); document.getElementById("exitChatModal").classList.add("flex");}
+function closeExitModal() { document.getElementById("exitChatModal").classList.add("hidden"); }
+function exitChat() { window.location.href = "home.html"; }
+
+/* ========= COPIAR ========= */
+document.getElementById("copyBtnModal").onclick = function() {
+  const input = document.getElementById("modalRoomCode");
+  input.select();
+  navigator.clipboard.writeText(input.value);
+  this.innerText = "¡Copiado!";
+  setTimeout(() => { this.innerText = "Copiar enlace"; }, 2000);
+};
+
+/* =========  LOGICA DEL CHAT ========= */
+const msgInput = document.getElementById("msgInput");
+const sendBtn = document.getElementById("sendBtn");
+const messagesArea = document.getElementById("messagesArea");
+const messagesWrapper = document.getElementById("messagesWrapper");
+
+function getTime() { return new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }
+
+function addMessage(text, type) {
+  const row = document.createElement("div");
+  row.className = `flex items-end gap-2 mb-2 ${type === "sent" ? "justify-end" : "justify-start animate-fade-in"}`;
+
+  const avatarSrc = type === "sent" ? "./img/usuario.jpg" : "./img/invitado.jpg";
+  const bubbleClass = type === "sent" ? "text-white rounded-br-none" : "bg-white text-gray-800 border border-gray-200 rounded-bl-none";
+  const transLabel = type === "sent" ? `Traducido a ${selectedDest.name}` : `Traducido a ${selectedOrigin.name}`;
+  
+  // Datos del remitente (Nombres arriba de la burbuja)
+  const userName = type === "sent" ? "Tú" : "Invitado";
+  const userFlag = type === "sent" ? selectedOrigin.flag : selectedDest.flag;
+  const userCode = type === "sent" ? selectedOrigin.code : selectedDest.code;
+  const nameColor = type === "sent" ? "#003061" : "#FF7700"; 
+
+  row.innerHTML = `
+    ${type === 'received' ? `<img src="${avatarSrc}" class="avatar shadow-sm" onerror="this.src='https://ui-avatars.com/api/?name=I&background=FF7700&color=fff'">` : ''}
+    
+    <div class="flex flex-col ${type === 'sent' ? 'items-end' : 'items-start'}">
+        <div class="flex items-center gap-1 mb-1 px-1" style="font-size: 9px; font-weight: 800; color: ${nameColor}; text-transform: uppercase; letter-spacing: 0.5px;">
+           <span>${userName}</span>
+           <span style="opacity: 0.6; font-weight: 400;">• ${userFlag} ${userCode}</span>
+        </div>
+
+        <div class="msg-bubble shadow-sm ${bubbleClass}" style="background-color: ${type === 'sent' ? 'var(--bd-blue)' : 'white'};">
+            <p class="text-sm font-medium leading-relaxed">${text}</p>
+            <hr class="my-1 opacity-20"> 
+            <div class="msg-translation ${type === 'sent' ? 'text-blue-100 sent-trans' : 'text-gray-500 received-trans'}">
+              ${transLabel}
+            </div>
+            <div class="msg-time ${type === 'sent' ? 'text-blue-200' : 'text-gray-400'}">
+              ${getTime()}
+            </div>
+        </div>
+    </div>
+
+    ${type === 'sent' ? `<img src="${avatarSrc}" class="avatar shadow-sm" onerror="this.src='https://ui-avatars.com/api/?name=Yo&background=003061&color=fff'">` : ''}
+  `;
+
+  messagesArea.appendChild(row);
+  messagesWrapper.scrollTop = messagesWrapper.scrollHeight;
+}
+
+function sendMessage() {
+  const text = msgInput.value.trim();
+  if (!text) return;
+  addMessage(text, "sent");
+  msgInput.value = "";
+  
+  setTimeout(() => {
+    addMessage("Hello! This is Babel Dúo simulation.", "received");
+  }, 1500);
+}
+
+sendBtn.onclick = sendMessage;
+msgInput.onkeypress = (e) => { if (e.key === "Enter") sendMessage(); };
+document.getElementById("audioBtn").onclick = () => { addMessage("🎤 Audio enviado y transcribiendo...", "sent"); };
+</script>
+
 </body>
 </html>

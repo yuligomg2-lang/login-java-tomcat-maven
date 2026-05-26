@@ -1,0 +1,74 @@
+  /* 1. VARIABLES GLOBALES */
+  :root {
+    --bd-blue: #1E40AF;    
+    --bd-orange: #FF7700;  
+    --bd-header-bg: #F9FAFB; 
+  }
+
+  /* 2. MODALES Y ESTRUCTURA */
+  .modal-bg { background: rgba(0,0,0,.5); }
+
+  /* 3. BURBUJA DE MENSAJE */
+  .msg-bubble { 
+    max-width: 75%; 
+    padding: .6rem .8rem; 
+    border-radius: .75rem; 
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  /* 4. TRADUCCIÓN */
+  .msg-translation {
+    font-size: .8rem;
+    font-style: italic;
+    margin-top: 4px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+
+  /* Diferenciación de bordes de traducción */
+  .sent-trans { 
+    border-left: 2px solid rgba(255,255,255,0.4); 
+    background: rgba(255, 255, 255, 0.1); /* Fondo muy suave para enviados */
+  }
+
+  .received-trans { 
+    border-left: 2px solid var(--bd-orange);
+    background: rgba(0, 0, 0, 0.03); /* Fondo grisáceo muy suave para recibidos */
+    color: #475569;
+  }
+
+  /* 5. EFECTOS HOVER */
+  .msg-bubble:hover .msg-translation {
+    transform: translateX(4px);
+  }
+
+  /* 6. TIEMPO Y AVATAR */
+  .msg-time { 
+    font-size: .65rem; 
+    margin-top: 3px; 
+    opacity: 0.8;
+  }
+
+  .avatar {
+    width: 36px; 
+    height: 36px; 
+    border-radius: 9999px; 
+    object-fit: cover;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  /* 7. REGLA PARA EL INPUT */
+  #msgInput:focus {
+    outline: none;
+    border-color: var(--bd-blue);
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
+  }
+
+  /* 8. ANIMACIONES */
+  .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,108 +8,277 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <!-- FontAwesome para los iconos de los inputs -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body class="bg-gray-50 min-h-screen flex items-center justify-center p-0 sm:p-6 text-[#2d3748]">
 
 
     <!-- CONTENEDOR PRINCIPAL:DIVIDO EN DOS COLUMNAS-->
-    <div class="w-full max-w-6xl min-h-screen lg:min-h-[85vh] bg-white lg:rounded-3xl lg:shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-2">
-       
-    <!-- ================= MITAD IZQUIERDA: LOGO Y MENSAJE ================= -->
+    <div
+        class="w-full max-w-6xl min-h-screen lg:min-h-[85vh] bg-white lg:rounded-3xl lg:shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-2">
 
-    <div class="bg-[#142e54] h-full p-8 py-8 lg:py-10 flex flex-col justify-center items-center text-center border-b lg:border-b-0 lg:border-r border-gray-100">
-        <div class="max-w-md flex flex-col items-center">
-            <!-- Imagen logo -->
-            <img src="img/logosinfondo.png" alt="Babel Duo Logo" class="w-48 lg:w-56 h-auto mb-6 drop-shadow-sm">
+        <!-- ================= MITAD IZQUIERDA: LOGO Y MENSAJE ================= -->
 
-            <h1 class="text-4xl lg:text-5xl font-bold text-[#FF751F] tracking-tight">Babel Duo</h1>
+        <div
+            class="bg-[#142e54] h-full p-8 py-8 lg:py-10 flex flex-col justify-center items-center text-center border-b lg:border-b-0 lg:border-r border-gray-100">
+            <div class="max-w-md flex flex-col items-center">
+                <!-- Imagen logo -->
+                <img src="img/logosinfondo.png" alt="Babel Duo Logo" class="w-48 lg:w-56 h-auto mb-6 drop-shadow-sm">
 
-            <p class="text-sm lg:text-base text-gray-500 mt-4 px-4 lg:px-8 leading-relaxed font-light">
-                Communicate without barriers. Real-time translation for your conversations
-            </p>
-        </div>
-    </div>
-    
-    <!-- ================= MITAD DERECHA: FORMULARIO Y CAMPOS ================= -->
-    <div class="p-8 lg:p-16 flex flex-col justify-between items-center bg-white">
+                <h1 class="text-4xl lg:text-5xl font-bold text-[#FF751F] tracking-tight">Babel Duo</h1>
 
-        <!-- Espacio superior invisible para empujar el contenido al centro en escritorio -->
-        <div class="hidden lg:block"></div>
-
-        <!-- Contenedor del Formulario -->
-        <div class="w-full max-w-sm flex flex-col justify-center">
-
-        <h2 class="text-2xl font-bold text-gray-800 mb-2 lg:hidden text-center ">Sing in</h2>
-
-        <form name="Login" action="RegistroServlet2" method="post" class="w-full flex flex-col gap-4">
-
-            <!-- Campo Email -->
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400 ">
-                    <i class="fa-regular fa-envelope text-lg"></i>
-                </span>
-                <input type="email" name="email" id="email" required placeholder="Email address"
-                class="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 rounded-2xl focus:outline-none focus:ring-[#365B6D] focus:border-transparent placeholder-gray-400 text-sm shadow-sm transition-all">   
+                <p class="text-sm lg:text-base text-gray-500 mt-4 px-4 lg:px-8 leading-relaxed font-light">
+                    Communicate without barriers. Real-time translation for your conversations
+                </p>
             </div>
-            
-            <!-- Campo Password -->
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400 ">
-                    <i class="fa-solid fa-lock text-lg"></i>
-                </span>
-                <input type="password" name="password" id="password" required placeholder="Password"
-                class="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 rounded-2xl focus:outline-none focus:ring-[#365B6D] focus:border-transparent placeholder-gray-400 text-sm shadow-sm transition-all">
-            </div>
-
-            <!-- Forgot Password -->
-            <div class="text-right -mt-1">
-                <a href="#" class="text-xs font-bold text-[#FF751F] hover:underline">Forgot password ?</a>
-            </div>
-
-            <!-- Botón de Submit (Sign In) -->
-            <input type="submit" value="Sign In" 
-                class="w-full mt-4 bg-[#004b93] hover:bg-[#003d78] text-white font-medium py-3.5 rounded-2xl shadow-md cursor-pointer transition-colors text-center text-sm">
-    
-            <!-- Divisor visual "or" -->
-            <div class="flex items-center my-1">
-                <div class="flex-1 border-t border-gray-100"></div>
-                <span class="px-3 text-xs text-gray-400 font-light">or</span>
-                <div class="flex-1 border-t border-gray-100"></div>
-            </div>
-            
-                <!-- Botón Continuar con Google -->
-            <button type="button" 
-                class="w-full flex items-center justify-center gap-3 bg-white border border-gray-200 hover:bg-gray-50 text-[#004b93] font-medium py-3.5 rounded-2xl shadow-sm transition-colors text-sm mt-1">
-                <img src="img/google3.png" alt="Google Logo" class="w-5 h-5 object-contain">
-                Continue with Google
-            </button>
-
-            <!-- Continuar como Invitado -->
-            <div class="text-center mt-2">
-                <a href="#" class="text-xs font-bold text-[#2d3748] hover:underline tracking-wide">Continue as Guest</a>
-            </div>
-
-        </form>
-
         </div>
 
-        <!-- Footer del formulario: Crear Cuenta -->
-        <div class="w-full text-center text-xs text-gray-500 pt-4 flex-shrink-0">
-            Do you have an account ? 
-            <a href="#" class="font-bold text-[#FF751F] hover:underline ml-1">Create an account</a>
+        <!-- ================= MITAD DERECHA: FORMULARIO Y CAMPOS ================= -->
+        <div class="p-8 lg:p-16 flex flex-col justify-between items-center bg-white">
+
+            <!-- Espacio superior invisible para empujar el contenido al centro en escritorio -->
+            <div class="hidden lg:block"></div>
+
+            <!-- Mensaje al crear el usuario-->
+            <div id="messageBox"
+                class="hidden mb-4 p-3 rounded-xl text-center text-sm">
+            </div>
+
+            <!-- Contenedor Formulario Login -->
+            <div id="loginForm" class="w-full max-w-sm flex flex-col justify-center">
+
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+                    Welcome Back
+                </h2>
+
+                <!--Formulario Login -->
+                <form name="Login" action="RegistroServlet2" method="post" class="w-full flex flex-col gap-4">
+
+                    <!-- Campo Email -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400 ">
+                            <i class="fa-regular fa-envelope text-lg"></i>
+                        </span>
+                        <input type="email" name="email" id="email" required placeholder="Email address" class="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 
+                        rounded-2xl focus:outline-none focus:ring-[#365B6D] focus:border-transparent  placeholder-gray-400 shadow-sm transition-all">
+                    </div>
+
+                    <!-- Campo Password -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400 ">
+                            <i class="fa-solid fa-lock text-lg"></i>
+                        </span>
+                        <input type="password" name="password" id="password" required placeholder="Password" class="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 
+                        rounded-2xl focus:outline-none focus:ring-[#365B6D] focus:border-transparent placeholder-gray-400 shadow-sm transition-all">
+                    </div>
+
+                    <!-- Forgot Password -->
+                    <div class="text-right -mt-1">
+                        <a href="#" class="text-xs font-bold text-[#FF751F] hover:underline">Forgot password ?</a>
+                    </div>
+
+                    <!-- Botón de Submit (Sign In) -->
+                    <input type="submit" value="Sign In" class="w-full mt-4 bg-[#004b93] hover:bg-[#003d78] text-white font-medium py-3.5 rounded-2xl shadow-md cursor-pointer transition-colors 
+                    text-center">
+
+                    <!-- Divisor visual "or" -->
+                    <div class="flex items-center my-1">
+                        <div class="flex-1 border-t border-gray-100"></div>
+                        <span class="px-3 text-xs text-gray-400 font-light">or</span>
+                        <div class="flex-1 border-t border-gray-100"></div>
+                    </div>
+
+                    <!-- Botón Continuar con Google -->
+                    <button type="button"
+                        class="w-full flex items-center justify-center gap-3 bg-white border border-gray-200 hover:bg-gray-50 text-[#004b93] font-medium py-3.5 rounded-2xl shadow-sm transition-colors mt-1">
+                        <img src="img/google3.png" alt="Google Logo" class="w-5 h-5 object-contain">
+                        Continue with Google
+                    </button>
+
+                    <!-- Continuar como Invitado -->
+                    <div class="text-center mt-2">
+                        <a href="#" class="text-xs font-bold text-[#2d3748] hover:underline tracking-wide">Continue as
+                            Guest</a>
+                    </div>
+
+                    <!-- Footer Sign In-->
+                    <div class="w-full text-center text-xs text-gray-500 pt-4">
+                        Don't have an account?
+                        <button type="button" onclick="showRegister()"
+                            class="font-bold text-[#FF751F] hover:underline ml-1 bg-transparent border-none p-0 cursor-pointer">
+                            Create an account
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Contenedor Formulario Registro -->
+            <div id="registerForm" class="hidden w-full max-w-sm flex flex-col justify-center">
+
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+                    Create Account
+                </h2>
+
+                <!--Formulario Registro -->
+                <form action="RegistroUsuarioServlet" method="post" class="w-full flex flex-col gap-4">
+
+                    <!-- Campo First Name -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                            <i class="fa-regular fa-user text-lg"></i>
+                        </span>
+
+                        <input type="text" name="firstname" required placeholder="First Name"
+                            class="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 rounded-2xl
+                            focus:outline-none focus:ring-[#365B6D] focus:border-transparent  placeholder-gray-400 shadow-sm transition-all">
+                    </div>
+
+                    <!-- Campo Last Name -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                            <i class="fa-regular fa-user text-lg"></i>
+                        </span>
+
+                        <input type="text" name="lastname" required placeholder="Last Name"
+                            class="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 rounded-2xl
+                            focus:outline-none focus:ring-[#365B6D] focus:border-transparent  placeholder-gray-400 shadow-sm transition-all">
+                    </div>
+
+                    <!-- Campo Email -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                            <i class="fa-regular fa-envelope text-lg"></i>
+                        </span>
+
+                        <input type="email" name="email" required placeholder="Email Address"
+                            class="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 rounded-2xl
+                            focus:outline-none focus:ring-[#365B6D] focus:border-transparent  placeholder-gray-400 shadow-sm transition-all">
+                    </div>
+
+                    <!-- Campo Password -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                            <i class="fa-solid fa-lock text-lg"></i>
+                        </span>
+
+                        <input type="password" name="password" required placeholder="Password"
+                            class="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 rounded-2xl
+                            focus:outline-none focus:ring-[#365B6D] focus:border-transparent  placeholder-gray-400 shadow-sm transition-all">
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                            <i class="fa-solid fa-lock text-lg"></i>
+                        </span>
+
+                        <input type="password" name="confirmPassword" required placeholder="Confirm Password"
+                            class="w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 rounded-2xl
+                            focus:outline-none focus:ring-[#365B6D] focus:border-transparent  placeholder-gray-400 shadow-sm transition-all">
+                    </div>
+
+                    <div id="passwordError"
+                        class="hidden text-red-500 text-xs mt-1">
+                    </div>
+
+                    <input type="submit" value="Create Account"
+                        class="w-full mt-4 bg-[#004b93] hover:bg-[#003d78] text-white font-medium py-3.5 rounded-2xl shadow-md cursor-pointer">
+
+
+                    <!-- Footer del formulario de Registro-->
+                    <div class="w-full text-center text-xs text-gray-500 pt-4">
+                        Already have an account?
+
+                        <button type="button" onclick="showLogin()"
+                            class="font-bold text-[#FF751F] hover:underline ml-1 bg-transparent border-none p-0 cursor-pointer">
+                            Sign In
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
         </div>
 
-        
 
     </div>
 
-       
+    <script>
 
+        function showRegister() {
 
-    </div>
-   
+            document
+                .getElementById("loginForm")
+                .classList.add("hidden");
+
+            document
+                .getElementById("registerForm")
+                .classList.remove("hidden");
+        }
+
+        function showLogin() {
+
+            document
+                .getElementById("registerForm")
+                .classList.add("hidden");
+
+            document
+                .getElementById("loginForm")
+                .classList.remove("hidden");
+        }
+
+    </script>
+
 </body>
+
+<!-- Mostrar mensajes--> 
+    <script>
+
+    const params = new URLSearchParams(window.location.search);
+
+    // Registro exitoso
+    if(params.get("register") === "success"){
+
+        const box = document.getElementById("messageBox");
+
+        box.classList.remove("hidden");
+
+        box.innerHTML =
+            "🎉 Account created successfully!";
+    }
+
+    // Error de registro
+    if(params.get("register") === "error"){
+
+        const box = document.getElementById("messageBox");
+
+        box.classList.remove("hidden");
+
+        box.innerHTML =
+            "❌ Error creating account.";
+    }
+
+    // Contraseñas no coinciden
+    if(params.get("register") === "passworderror"){
+
+        const error = document.getElementById("passwordError");
+
+        error.classList.remove("hidden");
+
+        error.innerHTML =
+            "Passwords do not match.";
+
+        showRegister();
+    }
+        
+    </script>
+
+    
 </html>
